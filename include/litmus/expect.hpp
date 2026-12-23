@@ -582,7 +582,7 @@ namespace litmus
 		{
 			expect_info.message = std::make_unique<std::string>();
 		}
-		expect_info.message = std::move(combine_text(value_to_string(std::forward<Ts>(values))...));
+		*expect_info.message = combine_text(value_to_string(std::forward<Ts>(values))...);
 	}
 
 	template <typename... Ts>
