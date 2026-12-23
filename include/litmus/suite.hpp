@@ -5,6 +5,7 @@
 #include <litmus/details/runner.hpp>
 #include <litmus/details/scope.hpp>
 #include <litmus/details/source_location.hpp>
+#include <litmus/details/type_name.hpp>
 
 namespace litmus
 {
@@ -152,7 +153,7 @@ namespace litmus
 	template <typename TName, fixed_string... Categories>
 	[[nodiscard]] constexpr auto suite(const source_location& location = source_location::current())
 	{
-		constexpr fixed_string name{strtype::stringify_typename<TName>().buf};
+		constexpr auto name = type_name<TName>();
 		return suite<name, Categories...>(location);
 	}
 
@@ -160,7 +161,7 @@ namespace litmus
 		requires(IsCopyConstructible<T0>)
 	[[nodiscard]] constexpr auto suite(T0&& v0, const source_location& location = source_location::current())
 	{
-		constexpr fixed_string name{strtype::stringify_typename<TName>().buf};
+		constexpr auto name = type_name<TName>();
 		return suite<name, Categories...>(std::forward<T0>(v0), location);
 	}
 
@@ -168,7 +169,7 @@ namespace litmus
 		requires(IsCopyConstructible<T0, T1>)
 	[[nodiscard]] constexpr auto suite(T0&& v0, T1&& v1, const source_location& location = source_location::current())
 	{
-		constexpr fixed_string name{strtype::stringify_typename<TName>().buf};
+		constexpr auto name = type_name<TName>();
 		return suite<name, Categories...>(std::forward<T0>(v0), std::forward<T1>(v1), location);
 	}
 
@@ -177,7 +178,7 @@ namespace litmus
 	[[nodiscard]] constexpr auto suite(T0&& v0, T1&& v1, T2&& v2,
 									   const source_location& location = source_location::current())
 	{
-		constexpr fixed_string name{strtype::stringify_typename<TName>().buf};
+		constexpr auto name = type_name<TName>();
 		return suite<name, Categories...>(std::forward<T0>(v0), std::forward<T1>(v1), std::forward<T2>(v2), location);
 	}
 
@@ -186,7 +187,7 @@ namespace litmus
 	[[nodiscard]] constexpr auto suite(T0&& v0, T1&& v1, T2&& v2, T3&& v3,
 									   const source_location& location = source_location::current())
 	{
-		constexpr fixed_string name{strtype::stringify_typename<TName>().buf};
+		constexpr auto name = type_name<TName>();
 		return suite<name, Categories...>(std::forward<T0>(v0), std::forward<T1>(v1), std::forward<T2>(v2),
 										  std::forward<T3>(v3), location);
 	}
@@ -196,7 +197,7 @@ namespace litmus
 	[[nodiscard]] constexpr auto suite(T0&& v0, T1&& v1, T2&& v2, T3&& v3, T4&& v4,
 									   const source_location& location = source_location::current())
 	{
-		constexpr fixed_string name{strtype::stringify_typename<TName>().buf};
+		constexpr auto name = type_name<TName>();
 		return suite<name, Categories...>(std::forward<T0>(v0), std::forward<T1>(v1), std::forward<T2>(v2),
 										  std::forward<T3>(v3), std::forward<T4>(v4), location);
 	}
@@ -206,7 +207,7 @@ namespace litmus
 	[[nodiscard]] constexpr auto suite(T0&& v0, T1&& v1, T2&& v2, T3&& v3, T4&& v4, T5&& v5,
 									   const source_location& location = source_location::current())
 	{
-		constexpr fixed_string name{strtype::stringify_typename<TName>().buf};
+		constexpr auto name = type_name<TName>();
 		return suite<name, Categories...>(std::forward<T0>(v0), std::forward<T1>(v1), std::forward<T2>(v2),
 										  std::forward<T3>(v3), std::forward<T4>(v4), std::forward<T5>(v5), location);
 	}
@@ -216,7 +217,7 @@ namespace litmus
 	[[nodiscard]] constexpr auto suite(T0&& v0, T1&& v1, T2&& v2, T3&& v3, T4&& v4, T5&& v5, T6&& v6,
 									   const source_location& location = source_location::current())
 	{
-		constexpr fixed_string name{strtype::stringify_typename<TName>().buf};
+		constexpr auto name = type_name<TName>();
 		return suite<name, Categories...>(std::forward<T0>(v0), std::forward<T1>(v1), std::forward<T2>(v2),
 										  std::forward<T3>(v3), std::forward<T4>(v4), std::forward<T5>(v5),
 										  std::forward<T6>(v6), location);
@@ -228,7 +229,7 @@ namespace litmus
 	[[nodiscard]] constexpr auto suite(T0&& v0, T1&& v1, T2&& v2, T3&& v3, T4&& v4, T5&& v5, T6&& v6, T7&& v7,
 									   const source_location& location = source_location::current())
 	{
-		constexpr fixed_string name{strtype::stringify_typename<TName>().buf};
+		constexpr auto name = type_name<TName>();
 		return suite<name, Categories...>(std::forward<T0>(v0), std::forward<T1>(v1), std::forward<T2>(v2),
 										  std::forward<T3>(v3), std::forward<T4>(v4), std::forward<T5>(v5),
 										  std::forward<T6>(v6), std::forward<T7>(v7), location);

@@ -48,6 +48,7 @@ list(APPEND LITMUS_INCLUDES
 	details/runner
 	details/source_location
 	details/test_result
+	details/type_name
 	details/verbosity
 	)
 
@@ -67,20 +68,13 @@ list(APPEND LITMUS_INCLUDES_DIRECTORIES include)
 ### Setup	 																										###
 #######################################################################################################################
 
-if(NOT TARGET strtype)
-	add_subdirectory(extern/strtype)
-else()
-	message(STATUS "found already existing strtype library, using the provided one")
-endif()
-
-
 add_library(${LOCAL_PROJECT} STATIC ${LITMUS_SOURCES})
 target_include_directories(${LOCAL_PROJECT} PUBLIC ${LITMUS_INCLUDES_DIRECTORIES})
 target_compile_features(${LOCAL_PROJECT} PUBLIC cxx_std_20)
 
 set(THREADS_PREFER_PTHREAD_FLAG ON)
 find_package(Threads REQUIRED)
-target_link_libraries(${LOCAL_PROJECT} PUBLIC Threads::Threads strtype)
+target_link_libraries(${LOCAL_PROJECT} PUBLIC Threads::Threads)
 if("${CMAKE_CXX_COMPILER_ID}" MATCHES "Clang" OR "${CMAKE_CXX_COMPILER_ID}" MATCHES "GNU")
 	list(APPEND LITMUS_COMPILE_OPTIONS
 		-Wno-unused-comparison

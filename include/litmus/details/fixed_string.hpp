@@ -1,6 +1,8 @@
 #pragma once
+#include <compare>
 #include <cstdint>
 #include <string_view>
+#include <type_traits>
 
 namespace litmus
 {
@@ -23,6 +25,7 @@ namespace litmus
 		struct fixed_string
 		{
 			char buf[N + 1]{};
+			constexpr fixed_string() noexcept = default;
 			consteval fixed_string(char const *s) noexcept
 			{
 				for(size_t i = 0; i != N; ++i) buf[i] = s[i];

@@ -6,8 +6,6 @@
 #include <litmus/details/scope.hpp>
 #include <litmus/details/test_result.hpp>
 
-#include "strtype/strtype.hpp"
-
 namespace litmus
 {
 	inline namespace internal

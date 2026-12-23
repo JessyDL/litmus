@@ -4,14 +4,14 @@
 #include <type_traits>
 #include <numeric>
 
-#include "strtype/strtype.hpp"
+#include <litmus/details/type_name.hpp>
 
 namespace litmus
 {
 	template <typename T>
 	inline auto type_to_name(std::type_identity<T>) -> std::string
 	{
-		return std::string{strtype::stringify_typename<T>()};
+		return std::string{std::string_view{internal::type_name<T>()}};
 	}
 
 	template <>

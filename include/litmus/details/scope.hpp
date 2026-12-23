@@ -7,6 +7,7 @@
 
 #include <litmus/details/context.hpp>
 #include <litmus/details/source_location.hpp>
+#include <litmus/details/type_name.hpp>
 
 namespace litmus
 {
@@ -87,7 +88,7 @@ namespace litmus
 		template <typename T>
 		auto stringify(T&&) -> std::string
 		{
-			return std::string{strtype::stringify_typename<T>()};
+			return std::string{std::string_view{type_name<T>()}};
 		}
 
 		template <typename T, size_t... N>
